@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python for Machine Learning - Complete Learning Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #FEF7ED 0%, #F0F9FF 50%, #F0FDF4 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #EA580C, #7C3AED, #059669);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 8s ease infinite;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #1E293B;
+            opacity: 0.8;
+        }
+
+        .nav-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .nav-pill {
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #1E293B;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(124, 58, 237, 0.15);
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #EA580C;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            font-size: 1.4rem;
+            color: #7C3AED;
+            margin: 1.5rem 0 1rem 0;
+            border-bottom: 2px solid rgba(124, 58, 237, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .code-block {
+            background: rgba(30, 41, 59, 0.9);
+            color: #F0F9FF;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            border-left: 4px solid #059669;
+            box-shadow: inset 0 0 20px rgba(5, 150, 105, 0.1);
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, rgba(234, 88, 12, 0.1), rgba(124, 58, 237, 0.1));
+            padding: 0.8rem;
+            border-radius: 15px;
+            border-left: 3px solid #EA580C;
+            margin: 1rem 0;
+        }
+
+        .try-this {
+            background: linear-gradient(45deg, rgba(5, 150, 105, 0.1), rgba(240, 253, 244, 0.3));
+            padding: 1rem;
+            border-radius: 20px;
+            border-left: 4px solid #059669;
+            margin: 1rem 0;
+        }
+
+        .try-this h4 {
+            color: #059669;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .warning {
+            background: linear-gradient(45px, rgba(234, 88, 12, 0.1), rgba(254, 243, 199, 0.3));
+            padding: 1rem;
+            border-radius: 20px;
+            border-left: 4px solid #EA580C;
+            margin: 1rem 0;
+        }
+
+        .warning h4 {
+            color: #EA580C;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .glow {
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .setup-box {
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.8), rgba(240, 253, 244, 0.8));
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            border: 2px dashed rgba(124, 58, 237, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #EA580C, #7C3AED, #059669);
+            background-size: 200% 100%;
+            animation: progressShine 3s ease infinite;
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        @keyframes progressShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-pills {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header floating">
+            <h1 class="glow">🐍 Python for Machine Learning</h1>
+            <p>Complete Learning Journey • Google Colab Ready • Beginner Friendly</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </header>
+
+        <nav class="nav-pills">
+            <a href="#setup" class="nav-pill">🚀 Setup</a>
+            <a href="#data-structures" class="nav-pill">📊 Data Structures</a>
+            <a href="#numpy" class="nav-pill">🔢 NumPy</a>
+            <a href="#pandas" class="nav-pill">🐼 Pandas</a>
+            <a href="#visualization" class="nav-pill">📈 Visualization</a>
+            <a href="#programming" class="nav-pill">💻 Programming</a>
+        </nav>
+
+        <section id="setup" class="section">
+            <h2><span class="icon">🚀</span>Google Colab Setup & Getting Started</h2>
+            
+            <div class="setup-box">
+                <h3>🎯 What You'll Learn</h3>
+                <p>Master Python fundamentals specifically for data science and machine learning, with all examples ready to run in Google Colab.</p>
+            </div>
+
+            <h3>Setting Up Your Environment</h3>
+            <div class="code-block">
+                <pre># Run this cell first in any new Colab notebook
+# This ensures you have the latest versions of key libraries
+
+!pip install --upgrade pandas numpy matplotlib seaborn scikit-learn
+
+# Import essential libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Set up plotting style
+plt.style.use('seaborn-v0_8')
+sns.set_palette("husl")
+
+print("✅ Setup complete! Ready for machine learning!")
+print(f"Pandas version: {pd.__version__}")
+print(f"NumPy version: {np.__version__}")</pre>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Try This: Test Your Setup</h4>
+                <p>Copy the code above into a Colab cell and run it. You should see version numbers printed without any error messages.</p>
+            </div>
+
+            <h3>Loading Sample Datasets in Colab</h3>
+            <div class="code-block">
+                <pre># Method 1: Load built-in datasets
+from sklearn.datasets import load_iris, load_wine
+import pandas as pd
+
+# Load famous Iris dataset
+iris = load_iris()
+iris_df = pd.DataFrame(iris.data, columns=iris.feature_names)
+iris_df['species'] = iris.target_names[iris.target]
+
+print("Iris dataset loaded!")
+print(f"Shape: {iris_df.shape}")
+print(iris_df.head())
+
+# Method 2: Load from URL
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/titanic.csv"
+titanic_df = pd.read_csv(url)
+print(f"\nTitanic dataset loaded! Shape: {titanic_df.shape}")
+print(titanic_df.head())</pre>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Common Beginner Mistake</h4>
+                <p>Don't forget to restart your runtime if you install new packages and they don't seem to work. Go to Runtime → Restart Runtime.</p>
+            </div>
+        </section>
+
+        <section id="data-structures" class="section">
+            <h2><span class="icon">📊</span>Essential Data Structures for ML</h2>
+
+            <h3>Lists: Your Data Containers</h3>
+            <div class="code-block">
+                <pre># Lists are perfect for storing sequences of data
+# In ML, we often work with lists of features, predictions, or data points
+
+# Creating lists with ML-relevant data
+feature_names = ['age', 'income', 'education_years', 'experience']
+sample_ages = [25, 32, 28, 45, 38, 29, 52, 33]
+predictions = [0, 1, 0, 1, 1, 0, 1, 0]  # Binary classification results
+
+# Accessing elements (0-indexed!)
+print(f"First feature: {feature_names[0]}")
+print(f"Last age: {sample_ages[-1]}")
+print(f"Ages 2-4: {sample_ages[1:4]}")
+
+# Adding new data points
+sample_ages.append(41)  # Add single value
+sample_ages.extend([22, 55])  # Add multiple values
+
+# List comprehensions - very useful in ML!
+# Square all ages (data transformation example)
+squared_ages = [age**2 for age in sample_ages]
+print(f"Squared ages: {squared_ages[:5]}...")  # Show first 5
+
+# Filter data (common in ML preprocessing)
+young_ages = [age for age in sample_ages if age < 30]
+print(f"Ages under 30: {young_ages}")
+
+# Calculate basic statistics
+print(f"Average age: {sum(sample_ages) / len(sample_ages):.1f}")
+print(f"Min age: {min(sample_ages)}, Max age: {max(sample_ages)}")</pre>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Try This: Create Your Own Dataset</h4>
+                <p>Create a list of heights in centimeters, then convert them to meters using list comprehension: <code>[height/100 for height in heights_cm]</code></p>
+            </div>
+
+            <h3>Dictionaries: Structured Data Storage</h3>
+            <div class="code-block">
+                <pre># Dictionaries are perfect for storing structured data
+# Think of them as single data records or feature sets
+
+# Creating a sample data record
+patient_record = {
+    'patient_id': 'P001',
+    'age': 34,
+    'height': 170,
+    'weight': 65,
+    'blood_pressure': [120, 80],
+    'symptoms': ['headache', 'fatigue'],
+    'diagnosis': 'hypertension'
+}
+
+# Accessing data
+print(f"Patient {patient_record['patient_id']} is {patient_record['age']} years old")
+print(f"Symptoms: {', '.join(patient_record['symptoms'])}")
+
+# Adding/updating data
+patient_record['treatment'] = 'medication'
+patient_record['age'] = 35  # Update existing
+
+# Working with multiple records (list of dictionaries)
+patients = [
+    {'id': 'P001', 'age': 34, 'diagnosis': 'hypertension'},
+    {'id': 'P002', 'age': 28, 'diagnosis': 'diabetes'},
+    {'id': 'P003', 'age': 45, 'diagnosis': 'hypertension'},
+]
+
+# Extract specific information (common in data analysis)
+ages = [patient['age'] for patient in patients]
+hypertension_patients = [p for p in patients if p['diagnosis'] == 'hypertension']
+
+print(f"Average age: {sum(ages) / len(ages)}")
+print(f"Hypertension cases: {len(hypertension_patients)}")
+
+# Dictionary methods you'll use often
+print(f"Available keys: {list(patient_record.keys())}")
+print(f"All values: {list(patient_record.values())}")</pre>
+            </div>
+
+            <h3>Tuples: Immutable Data Points</h3>
+            <div class="code-block">
+                <pre># Tuples are great for coordinates, RGB values, or any fixed data
+# Common in ML for data points, coordinates, or configurations
+
+# Geographic coordinates (latitude, longitude)
+locations = [
+    (40.7128, -74.0060),  # New York
+    (34.0522, -118.2437),  # Los Angeles
+    (41.8781, -87.6298),   # Chicago
+]
+
+# RGB color values
+colors = [
+    (255, 0, 0),    # Red
+    (0, 255, 0),    # Green
+    (0, 0, 255),    # Blue
+]
+
+# Model configuration (learning_rate, epochs, batch_size)
+model_configs = [
+    (0.01, 100, 32),
+    (0.001, 200, 64),
+    (0.1, 50, 16),
+]
+
+# Accessing tuple elements
+ny_lat, ny_lon = locations[0]  # Tuple unpacking
+print(f"New York: Lat {ny_lat}, Lon {ny_lon}")
+
+# Processing multiple tuples
+for i, (lat, lon) in enumerate(locations):
+    print(f"City {i+1}: ({lat}, {lon})")
+
+# Converting between data structures
+lat_list = [loc[0] for loc in locations]  # Extract latitudes
+lon_list = [loc[1] for loc in locations]  # Extract longitudes
+
+print(f"Latitudes: {lat_list}")
+print(f"Longitudes: {lon_list}")</pre>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Remember: Tuples are Immutable</h4>
+                <p>You can't change a tuple after creation. Use lists if you need to modify data. <code>my_tuple[0] = 5</code> will give an error!</p>
+            </div>
+        </section>
+
+        <section id="numpy" class="section">
+            <h2><span class="icon">🔢</span>NumPy: The Foundation of ML</h2>
+
+            <h3>Creating and Understanding Arrays</h3>
+            <div class="code-block">
+                <pre>import numpy as np
+
+# Creating arrays - the building blocks of ML
+# 1D array (like a list, but much faster)
+ages = np.array([25, 32, 28, 45, 38, 29, 52, 33])
+print(f"Ages array: {ages}")
+print(f"Type: {type(ages)}, Shape: {ages.shape}")
+
+# 2D array (like a spreadsheet)
+# Rows = samples, Columns = features
+student_data = np.array([
+    [25, 85, 3.2],  # [age, score, gpa]
+    [22, 92, 3.8],
+    [28, 78, 2.9],
+    [24, 88, 3.5]
+])
+print(f"\nStudent data shape: {student_data.shape}")  # (4 rows, 3 columns)
+print("Student data:")
+print(student_data)
+
+# Different ways to create arrays
+zeros_array = np.zeros((3, 4))  # 3x4 array of zeros
+ones_array = np.ones((2, 3))    # 2x3 array of ones
+range_array = np.arange(0, 10, 2)  # [0, 2, 4, 6, 8]
+linear_space = np.linspace(0, 1, 5)  # 5 evenly spaced points from 0 to 1
+
+print(f"\nZeros array:\n{zeros_array}")
+print(f"Range array: {range_array}")
+print(f"Linear space: {linear_space}")
+
+# Random arrays (very important in ML!)
+np.random.seed(42)  # For reproducible results
+random_data = np.random.normal(0, 1, (3, 4))  # Normal distribution
+random_integers = np.random.randint(1, 10, 5)  # Random integers
+
+print(f"\nRandom normal data:\n{random_data}")
+print(f"Random integers: {random_integers}")</pre>
+            </div>
+
+            <h3>Array Indexing and Slicing</h3>
+            <div class="code-block">
+                <pre># Working with our student data
+# student_data = [[age, score, gpa], ...]
+
+# Single element access
+first_student_age = student_data[0, 0]  # Row 0, Column 0
+print(f"First student's age: {first_student_age}")
+
+# Slicing rows and columns
+first_two_students = student_data[:2, :]  # First 2 rows, all columns
+all_ages = student_data[:, 0]  # All rows, first column (ages)
+all_scores = student_data[:, 1]  # All rows, second column (scores)
+
+print(f"All ages: {all_ages}")
+print(f"All scores: {all_scores}")
+
+# Boolean indexing (super powerful for filtering!)
+high_scorers = student_data[student_data[:, 1] > 85]  # Students with score > 85
+young_students = student_data[student_data[:, 0] < 26]  # Students under 26
+
+print(f"\nHigh scorers (score > 85):")
+print(high_scorers)
+
+# Multiple conditions
+young_high_scorers = student_data[
+    (student_data[:, 0] < 26) & (student_data[:, 1] > 85)
+]
+print(f"\nYoung high scorers:")
+print(young_high_scorers)
+
+# Fancy indexing with lists
+selected_students = student_data[[0, 2]]  # Students at index 0 and 2
+selected_features = student_data[:, [0, 2]]  # Age and GPA columns only
+
+print(f"\nSelected students (0, 2):")
+print(selected_students)</pre>
+            </div>
+
+            <h3>Mathematical Operations</h3>
+            <div class="code-block">
+                <pre># Element-wise operations (broadcasting)
+scores = np.array([85, 92, 78, 88])
+ages = np.array([25, 22, 28, 24])
+
+# Basic arithmetic
+normalized_scores = scores / 100  # Convert to 0-1 scale
+age_in_months = ages * 12
+score_bonus = scores + 5
+
+print(f"Original scores: {scores}")
+print(f"Normalized: {normalized_scores}")
+print(f"Ages in months: {age_in_months}")
+
+# Statistical operations
+print(f"\nScore statistics:")
+print(f"Mean: {np.mean(scores):.2f}")
+print(f"Median: {np.median(scores):.2f}")
+print(f"Standard deviation: {np.std(scores):.2f}")
+print(f"Min: {np.min(scores)}, Max: {np.max(scores)}")
+
+# Array operations
+print(f"Sum of all scores: {np.sum(scores)}")
+print(f"Product of all ages: {np.prod(ages)}")
+
+# Working with 2D arrays
+print(f"\nStudent data statistics:")
+print(f"Column means: {np.mean(student_data, axis=0)}")  # Mean of each column
+print(f"Row means: {np.mean(student_data, axis=1)}")     # Mean of each row
+
+# Linear algebra operations (important for ML!)
+matrix_a = np.array([[1, 2], [3, 4]])
+matrix_b = np.array([[5, 6], [7, 8]])
+
+# Matrix multiplication
+matrix_product = np.dot(matrix_a, matrix_b)
+print(f"\nMatrix multiplication:")
+print(f"A:\n{matrix_a}")
+print(f"B:\n{matrix_b}")
+print(f"A @ B:\n{matrix_product}")
+
+# Transpose (flip rows and columns)
+print(f"\nOriginal student data shape: {student_data.shape}")
+transposed = student_data.T
+print(f"Transposed shape: {transposed.shape}")
+print("Transposed data (features as rows):")
+print(transposed)</pre>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Try This: Data Normalization</h4>
+                <p>Create an array of test scores, then normalize them to z-scores: <code>(scores - mean) / std</code></p>
+                <div class="code-block">
+                    <pre># Try this:
+test_scores = np.array([78, 85, 92, 88, 76, 95, 82])
+z_scores = (test_scores - np.mean(test_scores)) / np.std(test_scores)
+print(f"Z-scores: {z_scores}")</pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="pandas" class="section">
+            <h2><span class="icon">🐼</span>Pandas: Data Manipulation Powerhouse</h2>
+
+            <h3>Creating and Loading DataFrames</h3>
+            <div class="code-block">
+                <pre>import pandas as pd
+import numpy as np
+
+# Creating a DataFrame from scratch
+student_data = {
+    'name': ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve'],
+    'age': [22, 25, 23, 24, 26],
+    'major': ['CS', 'Math', 'CS', 'Physics', 'Math'],
+    'gpa': [3.8, 3.2, 3.9, 3.6, 3.4],
+    'credits': [90, 75, 95, 82, 88]
+}
+
+df = pd.DataFrame(student_data)
+print("Student DataFrame:")
+print(df)
+print(f"\nDataFrame info:")
+print(f"Shape: {df.shape}")
+print(f"Columns: {list(df.columns)}")
+print(f"Data types:\n{df.dtypes}")
+
+# Basic DataFrame exploration
+print(f"\nFirst 3 rows:")
+print(df.head(3))
+
+print(f"\nLast 2 rows:")
+print(df.tail(2))
+
+print(f"\nBasic statistics:")
+print(df.describe())
+
+# Loading real data from URL
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+tips_df = pd.read_csv(url)
+print(f"\nTips dataset loaded! Shape: {tips_df.shape}")
+print(tips_df.head())
+
+# Info about the dataset
+print(f"\nDataset info:")
+print(tips_df.info())
+print(f"\nMissing values:")
+print(tips_df.isnull().sum())</pre>
+            </div>
+
+            <h3>Data Selection and Filtering</h3>
+            <div class="code-block">
+                <pre># Selecting columns
+ages = df['age']  # Single column (Series)
+age_gpa = df[['age', 'gpa']]  # Multiple columns (DataFrame)
+
+print("Ages (Series):")
+print(ages)
+print(f"\nAge and GPA (DataFrame):")
+print(age_gpa)
+
+# Selecting rows
+first_student = df.iloc[0]  # By position
+alice_data = df.loc[0]      # By index label (same as iloc here)
+
+print(f"\nFirst student:")
+print(first_student)
+
+# Boolean filtering (very powerful!)
+cs_students = df[df['major'] == 'CS']
+high_gpa = df[df['gpa'] > 3.5]
+experienced = df[df['credits'] > 85]
+
+print(f"\nCS students:")
+print(cs_students)
+
+print(f"\nStudents with GPA > 3.5:")
+print(high_gpa)
+
+# Multiple conditions
+cs_high_gpa = df[(df['major'] == 'CS') & (df['gpa'] > 3.7)]
+young_or_experienced = df[(df['age'] < 24) | (df['credits'] > 90)]
+
+print(f"\nCS students with high GPA:")
+print(cs_high_gpa)
+
+# String operations
+math_students = df[df['major'].str.contains('Math')]
+names_with_a = df[df['name'].str.startswith('A')]
+
+print(f"\nStudents whose names start with 'A':")
+print(names_with_a)
+
+# isin() method for multiple values
+stem_majors = df[df['major'].isin(['CS', 'Math', 'Physics'])]
+print(f"\nSTEM majors:")
+print(stem_majors)</pre>
+            </div>
+
+            <h3>Data Manipulation and Aggregation</h3>
+            <div class="code-block">
+                <pre># Adding new columns
+df['gpa_category'] = df['gpa'].apply(lambda x: 'High' if x >= 3.5 else 'Low')
+df['age_group'] = pd.cut(df['age'], bins=[0, 23, 25, 30], labels=['Young', 'Middle', 'Senior'])
+df['total_score'] = df['gpa'] * df['credits']  # Calculated column
+
+print("DataFrame with new columns:")
+print(df)
+
+# Groupby operations (essential for data analysis!)
+major_stats = df.groupby('major').agg({
+    'gpa': ['mean', 'std', 'count'],
+    'age': 'mean',
+    'credits': 'sum'
+})
+
+print(f"\nStatistics by major:")
+print(major_stats)
+
+# Simple groupby
+avg_gpa_by_major = df.groupby('major')['gpa'].mean()
+print(f"\nAverage GPA by major:")
+print(avg_gpa_by_major)
+
+# Working with the tips dataset
+print(f"\nTips dataset analysis:")
+
+# Group by day and calculate statistics
+day_stats = tips_df.groupby('day').agg({
+    'total_bill': ['mean', 'sum', 'count'],
+    'tip': ['mean', 'sum'],
+    'size': 'mean'
+})
+
+print("Statistics by day:")
+print(day_stats)
+
+# Pivot tables (like Excel pivot tables)
+pivot = tips_df.pivot_table(
+    values='tip',
+    index='day',
+    columns='time',
+    aggfunc='mean'
+)
+
+print(f"\nAverage tip by day and time:")
+print(pivot)
+
+# Sorting data
+sorted_by_gpa = df.sort_values('gpa', ascending=False)
+print(f"\nStudents sorted by GPA (highest first):")
+print(sorted_by_gpa[['name', 'gpa']])
+
+# Multiple column sorting
+sorted_multiple = df.sort_values(['major', 'gpa'], ascending=[True, False])
+print(f"\nSorted by major, then GPA:")
+print(sorted_multiple[['name', 'major', 'gpa']])</pre>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Try This: Data Analysis Challenge</h4>
+                <p>Using the tips dataset, find the average tip percentage by day. Hint: Create a new column for tip percentage first!</p>
+                <div class="code-block">
+                    <pre># Solution:
+tips_df['tip_percentage'] = (tips_df['tip'] / tips_df['total_bill']) * 100
+avg_tip_pct = tips_df.groupby('day')['tip_percentage'].mean()
+print(avg_tip_pct)</pre>
+                </div>
+            </div>
+
+            <h3>Handling Missing Data</h3>
+            <div class="code-block">
+                <pre># Creating data with missing values for demonstration
+data_with_missing = {
+    'name': ['Alice', 'Bob', 'Charlie', None, 'Eve'],
+    'age': [22, None, 23, 24, 26],
+    'score': [85, 92, None, 88, 95],
+    'city': ['NY', 'LA', 'Chicago', 'Boston', None]
+}
+
+df_missing = pd.DataFrame(data_with_missing)
+print("DataFrame with missing values:")
+print(df_missing)
+
+# Identify missing values
+print(f"\nMissing values count:")
+print(df_missing.isnull().sum())
+
+print(f"\nRows with any missing values:")
+print(df_missing[df_missing.isnull().any(axis=1)])
+
+# Handling missing values
+# 1. Drop rows with missing values
+df_dropped = df_missing.dropna()
+print(f"\nAfter dropping rows with missing values:")
+print(df_dropped)
+
+# 2. Fill missing values
+df_filled = df_missing.fillna({
+    'name': 'Unknown',
+    'age': df_missing['age'].mean(),
+    'score': df_missing['score'].median(),
+    'city': 'Unknown'
+})
+print(f"\nAfter filling missing values:")
+print(df_filled)
+
+# 3. Forward fill or backward fill
+df_forward = df_missing.fillna(method='ffill')  # Forward fill
+print(f"\nForward filled:")
+print(df_forward)
+
+# Interpolation for numerical data
+df_interpolated = df_missing.copy()
+df_interpolated['age'] = df_interpolated['age'].interpolate()
+df_interpolated['score'] = df_interpolated['score'].interpolate()
+print(f"\nInterpolated numerical columns:")
+print(df_interpolated)</pre>
+            </div>
+        </section>
+
+        <section id="visualization" class="section">
+            <h2><span class="icon">📈</span>Data Visualization with Matplotlib & Seaborn</h2>
+
+            <h3>Basic Plotting with Matplotlib</h3>
+            <div class="code-block">
+                <pre>import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+
+# Load our datasets
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv"
+tips_df = pd.read_csv(url)
+
+# Create sample data
+np.random.seed(42)
+x = np.linspace(0, 10, 50)
+y = 2 * x + 1 + np.random.normal(0, 1, 50)
+
+# Basic line plot
+plt.figure(figsize=(10, 6))
+plt.subplot(2, 2, 1)
+plt.plot(x, y, 'b-', alpha=0.7, linewidth=2)
+plt.title('Line Plot')
+plt.xlabel('X values')
+plt.ylabel('Y values')
+plt.grid(True, alpha=0.3)
+
+# Scatter plot
+plt.subplot(2, 2, 2)
+plt.scatter(tips_df['total_bill'], tips_df['tip'], alpha=0.6)
+plt.title('Tips vs Total Bill')
+plt.xlabel('Total Bill ($)')
+plt.ylabel('Tip ($)')
+
+# Histogram
+plt.subplot(2, 2, 3)
+plt.hist(tips_df['total_bill'], bins=20, alpha=0.7, color='green')
+plt.title('Distribution of Total Bills')
+plt.xlabel('Total Bill ($)')
+plt.ylabel('Frequency')
+
+# Bar plot
+plt.subplot(2, 2, 4)
+day_counts = tips_df['day'].value_counts()
+plt.bar(day_counts.index, day_counts.values, color=['red', 'blue', 'green', 'orange'])
+plt.title('Visits by Day')
+plt.xlabel('Day')
+plt.ylabel('Count')
+plt.xticks(rotation=45)
+
+plt.tight_layout()
+plt.show()
+
+# More advanced single plot
+plt.figure(figsize=(10, 6))
+plt.scatter(tips_df['total_bill'], tips_df['tip'], 
+           c=tips_df['size'], s=50, alpha=0.6, cmap='viridis')
+plt.colorbar(label='Party Size')
+plt.title('Tips vs Total Bill (colored by party size)', fontsize=14)
+plt.xlabel('Total Bill ($)', fontsize=12)
+plt.ylabel('Tip ($)', fontsize=12)
+plt.grid(True, alpha=0.3)
+plt.show()</pre>
+            </div>
+
+            <h3>Advanced Visualization with Seaborn</h3>
+            <div class="code-block">
+                <pre>import seaborn as sns
+
+# Set the aesthetic style
+sns.set_style("whitegrid")
+plt.rcParams['figure.figsize'] = (12, 8)
+
+# 1. Distribution plots
+fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+
+# Histogram with KDE
+sns.histplot(data=tips_df, x='total_bill', kde=True, ax=axes[0,0])
+axes[0,0].set_title('Distribution of Total Bills')
+
+# Box plot
+sns.boxplot(data=tips_df, x='day', y='total_bill', ax=axes[0,1])
+axes[0,1].set_title('Total Bill by Day')
+axes[0,1].tick_params(axis='x', rotation=45)
+
+# Violin plot
+sns.violinplot(data=tips_df, x='time', y='tip', hue='sex', ax=axes[1,0])
+axes[1,0].set_title('Tip Distribution by Time and Gender')
+
+# Correlation heatmap
+numeric_cols = tips_df.select_dtypes(include=[np.number])
+correlation_matrix = numeric_cols.corr()
+sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', center=0, ax=axes[1,1])
+axes[1,1].set_title('Correlation Matrix')
+
+plt.tight_layout()
+plt.show()
+
+# 2. Relationship plots
+fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+
+# Scatter plot with regression line
+sns.regplot(data=tips_df, x='total_bill', y='tip', ax=axes[0,0])
+axes[0,0].set_title('Tips vs Total Bill (with regression)')
+
+# Categorical scatter plot
+sns.stripplot(data=tips_df, x='day', y='tip', hue='time', ax=axes[0,1])
+axes[0,1].set_title('Tips by Day and Time')
+axes[0,1].legend(bbox_to_anchor=(1.05, 1), loc='upper left')
+
+# Pair plot for multiple variables (on separate figure)
+# sns.pairplot(tips_df, hue='time')
+# plt.show()
+
+# Count plot
+sns.countplot(data=tips_df, x='day', hue='sex', ax=axes[1,0])
+axes[1,0].set_title('Visit Counts by Day and Gender')
+
+# Grouped bar plot
+avg_tip_by_day_time = tips_df.groupby(['day', 'time'])['tip'].mean().unstack()
+avg_tip_by_day_time.plot(kind='bar', ax=axes[1,1])
+axes[1,1].set_title('Average Tip by Day and Time')
+axes[1,1].tick_params(axis='x', rotation=45)
+axes[1,1].legend(title='Time')
+
+plt.tight_layout()
+plt.show()
+
+# 3. Advanced plots
+# FacetGrid for multiple subplots
+g = sns.FacetGrid(tips_df, col='time', row='sex', height=4)
+g.map(plt.scatter, 'total_bill', 'tip', alpha=0.7)
+g.add_legend()
+plt.show()
+
+# Joint plot (scatter + distributions)
+sns.jointplot(data=tips_df, x='total_bill', y='tip', kind='reg', height=8)
+plt.show()</pre>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Try This: Create a Dashboard</h4>
+                <p>Create a 2x2 subplot showing: 1) Histogram of tips, 2) Boxplot of tips by day, 3) Scatter plot of bill vs tip, 4) Bar plot of smoker counts</p>
+            </div>
+
+            <h3>Customizing Your Plots</h3>
+            <div class="code-block">
+                <pre># Creating a publication-ready plot
+plt.figure(figsize=(12, 8))
+
+# Custom color palette
+colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4']
+
+# Create the plot
+sns.boxplot(data=tips_df, x='day', y='total_bill', palette=colors)
+
+# Customize everything
+plt.title('Distribution of Total Bills by Day of Week', 
+          fontsize=16, fontweight='bold', pad=20)
+plt.xlabel('Day of the Week', fontsize=14, fontweight='bold')
+plt.ylabel('Total Bill Amount ($)', fontsize=14, fontweight='bold')
+
+# Customize ticks
+plt.xticks(fontsize=12)
+plt.yticks(fontsize=12)
+
+# Add grid
+plt.grid(True, alpha=0.3, linestyle='--')
+
+# Add annotations
+max_bill = tips_df['total_bill'].max()
+max_day = tips_df.loc[tips_df['total_bill'].idxmax(), 'day']
+plt.annotate(f'Highest bill: ${max_bill:.2f}', 
+             xy=(tips_df['day'].unique().tolist().index(max_day), max_bill),
+             xytext=(10, 10), textcoords='offset points',
+             bbox=dict(boxstyle='round,pad=0.5', fc='yellow', alpha=0.7),
+             arrowprops=dict(arrowstyle='->', connectionstyle='arc3,rad=0'))
+
+# Remove top and right spines
+sns.despine()
+
+plt.tight_layout()
+plt.show()
+
+# Save the plot
+# plt.savefig('total_bills_by_day.png', dpi=300, bbox_inches='tight')</pre>
+            </div>
+        </section>
+
+        <section id="programming" class="section">
+            <h2><span class="icon">💻</span>Programming Fundamentals for ML</h2>
+
+            <h3>Loops and Control Structures</h3>
+            <div class="code-block">
+                <pre># For loops - essential for data processing
+import pandas as pd
+import numpy as np
+
+# Processing lists of data
+scores = [85, 92, 78, 88, 95, 82, 90]
+
+# Basic for loop
+print("Individual scores:")
+for i, score in enumerate(scores):
+    print(f"Student {i+1}: {score}%")
+
+# List comprehension (faster and more Pythonic)
+passed_students = [score for score in scores if score >= 80]
+letter_grades = ['A' if score >= 90 else 'B' if score >= 80 else 'C' 
+                 for score in scores]
+
+print(f"\nPassing scores: {passed_students}")
+print(f"Letter grades: {letter_grades}")
+
+# Processing DataFrames row by row (use sparingly!)
+tips_df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv")
+
+# Method 1: iterrows() - slow but sometimes necessary
+tip_categories = []
+for index, row in tips_df.head().iterrows():
+    if row['tip'] > 5:
+        category = 'High'
+    elif row['tip'] > 2:
+        category = 'Medium'
+    else:
+        category = 'Low'
+    tip_categories.append(category)
+
+print(f"\nTip categories (first 5): {tip_categories}")
+
+# Method 2: Vectorized operations (MUCH faster!)
+tips_df['tip_category'] = pd.cut(tips_df['tip'], 
+                                bins=[0, 2, 5, float('inf')], 
+                                labels=['Low', 'Medium', 'High'])
+
+print(f"\nTip categories (vectorized):")
+print(tips_df[['tip', 'tip_category']].head())
+
+# While loops - useful for iterative algorithms
+# Example: Simple gradient descent simulation
+learning_rate = 0.1
+error = 100
+iteration = 0
+max_iterations = 50
+
+print(f"\nSimulating gradient descent:")
+while error > 1 and iteration < max_iterations:
+    error = error * (1 - learning_rate)
+    iteration += 1
+    if iteration % 10 == 0:
+        print(f"Iteration {iteration}: Error = {error:.2f}")
+
+print(f"Converged after {iteration} iterations with error {error:.2f}")</pre>
+            </div>
+
+            <h3>Functions for Reusable Code</h3>
+            <div class="code-block">
+                <pre># Creating functions for common ML tasks
+
+def calculate_statistics(data):
+    """Calculate basic statistics for a dataset."""
+    if len(data) == 0:
+        return None
+    
+    stats = {
+        'mean': np.mean(data),
+        'median': np.median(data),
+        'std': np.std(data),
+        'min': np.min(data),
+        'max': np.max(data),
+        'count': len(data)
+    }
+    return stats
+
+# Test the function
+test_scores = [85, 92, 78, 88, 95, 82, 90, 76, 89, 93]
+stats = calculate_statistics(test_scores)
+print("Test score statistics:")
+for key, value in stats.items():
+    print(f"{key.capitalize()}: {value:.2f}")
+
+def normalize_data(data, method='minmax'):
+    """Normalize data using different methods."""
+    data = np.array(data)
+    
+    if method == 'minmax':
+        # Scale to [0, 1]
+        return (data - np.min(data)) / (np.max(data) - np.min(data))
+    elif method == 'zscore':
+        # Standardize to mean=0, std=1
+        return (data - np.mean(data)) / np.std(data)
+    elif method == 'robust':
+        # Use median and IQR
+        median = np.median(data)
+        q75, q25 = np.percentile(data, [75, 25])
+        iqr = q75 - q25
+        return (data - median) / iqr
+    else:
+        raise ValueError("Method must be 'minmax', 'zscore', or 'robust'")
+
+# Test normalization methods
+original_data = np.array([10, 20, 30, 40, 50, 100])
+print(f"\nOriginal data: {original_data}")
+print(f"Min-Max normalized: {normalize_data(original_data, 'minmax')}")
+print(f"Z-score normalized: {normalize_data(original_data, 'zscore')}")
+
+def split_data(X, y, test_size=0.2, random_state=42):
+    """Simple train-test split function."""
+    np.random.seed(random_state)
+    n_samples = len(X)
+    n_test = int(n_samples * test_size)
+    
+    # Random indices
+    indices = np.random.permutation(n_samples)
+    test_indices = indices[:n_test]
+    train_indices = indices[n_test:]
+    
+    return X[train_indices], X[test_indices], y[train_indices], y[test_indices]
+
+# Test data splitting
+X = np.random.randn(100, 5)  # 100 samples, 5 features
+y = np.random.randint(0, 2, 100)  # Binary labels
+
+X_train, X_test, y_train, y_test = split_data(X, y)
+print(f"\nData split results:")
+print(f"Training set: {X_train.shape[0]} samples")
+print(f"Test set: {X_test.shape[0]} samples")
+
+def evaluate_predictions(y_true, y_pred):
+    """Calculate basic classification metrics."""
+    correct = np.sum(y_true == y_pred)
+    total = len(y_true)
+    accuracy = correct / total
+    
+    # For binary classification
+    if len(np.unique(y_true)) == 2:
+        tp = np.sum((y_true == 1) & (y_pred == 1))
+        tn = np.sum((y_true == 0) & (y_pred == 0))
+        fp = np.sum((y_true == 0) & (y_pred == 1))
+        fn = np.sum((y_true == 1) & (y_pred == 0))
+        
+        precision = tp / (tp + fp) if (tp + fp) > 0 else 0
+        recall = tp / (tp + fn) if (tp + fn) > 0 else 0
+        f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
+        
+        return {
+            'accuracy': accuracy,
+            'precision': precision,
+            'recall': recall,
+            'f1_score': f1
+        }
+    else:
+        return {'accuracy': accuracy}
+
+# Test evaluation
+y_true = np.array([1, 0, 1, 1, 0, 1, 0, 0, 1, 0])
+y_pred = np.array([1, 0, 1, 0, 0, 1, 1, 0, 1, 0])
+metrics = evaluate_predictions(y_true, y_pred)
+
+print(f"\nClassification metrics:")
+for metric, value in metrics.items():
+    print(f"{metric.capitalize()}: {value:.3f}")</pre>
+            </div>
+
+            <h3>Error Handling and Debugging</h3>
+            <div class="code-block">
+                <pre># Proper error handling for ML workflows
+
+def safe_division(a, b):
+    """Safely divide two numbers with error handling."""
+    try:
+        result = a / b
+        return result
+    except ZeroDivisionError:
+        print(f"Error: Cannot divide {a} by zero!")
+        return None
+    except TypeError:
+        print(f"Error: Cannot divide {type(a)} by {type(b)}!")
+        return None
+
+# Test error handling
+print("Safe division tests:")
+print(f"10 / 2 = {safe_division(10, 2)}")
+print(f"10 / 0 = {safe_division(10, 0)}")
+print(f"'10' / 2 = {safe_division('10', 2)}")
+
+def load_and_process_data(file_path):
+    """Load data with comprehensive error handling."""
+    try:
+        # Try to load the data
+        if file_path.endswith('.csv'):
+            df = pd.read_csv(file_path)
+        elif file_path.endswith('.json'):
+            df = pd.read_json(file_path)
+        else:
+            raise ValueError("Unsupported file format. Use .csv or .json")
+        
+        # Check if data is empty
+        if df.empty:
+            raise ValueError("The loaded dataset is empty!")
+        
+        # Basic data validation
+        if df.isnull().all().any():
+            print("Warning: Some columns are entirely missing!")
+        
+        missing_percentage = df.isnull().sum().sum() / (df.shape[0] * df.shape[1]) * 100
+        if missing_percentage > 50:
+            print(f"Warning: {missing_percentage:.1f}% of data is missing!")
+        
+        print(f"Successfully loaded data with shape {df.shape}")
+        return df
+        
+    except FileNotFoundError:
+        print(f"Error: File '{file_path}' not found!")
+        return None
+    except pd.errors.EmptyDataError:
+        print(f"Error: File '{file_path}' is empty!")
+        return None
+    except Exception as e:
+        print(f"Unexpected error loading data: {str(e)}")
+        return None
+
+# Test with a real URL
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv"
+iris_data = load_and_process_data(url)
+
+def validate_model_inputs(X, y):
+    """Validate inputs for machine learning models."""
+    errors = []
+    
+    # Check if inputs exist
+    if X is None or y is None:
+        errors.append("X or y is None")
+    
+    # Check shapes
+    try:
+        if len(X) != len(y):
+            errors.append(f"X and y have different lengths: {len(X)} vs {len(y)}")
+    except TypeError:
+        errors.append("X or y doesn't have a length (not array-like)")
+    
+    # Check for missing values
+    try:
+        if np.isnan(X).any():
+            errors.append("X contains NaN values")
+        if np.isnan(y).any():
+            errors.append("y contains NaN values")
+    except TypeError:
+        pass  # Not numeric data
+    
+    # Check for empty arrays
+    try:
+        if X.size == 0 or y.size == 0:
+            errors.append("X or y is empty")
+    except AttributeError:
+        pass  # Not numpy arrays
+    
+    if errors:
+        raise ValueError("Input validation failed: " + "; ".join(errors))
+    else:
+        print("✅ Input validation passed!")
+
+# Test validation
+X_valid = np.random.randn(100, 5)
+y_valid = np.random.randint(0, 2, 100)
+validate_model_inputs(X_valid, y_valid)
+
+# Test with invalid inputs
+try:
+    X_invalid = np.random.randn(100, 5)
+    y_invalid = np.random.randint(0, 2, 50)  # Wrong size
+    validate_model_inputs(X_invalid, y_invalid)
+except ValueError as e:
+    print(f"Validation error caught: {e}")
+
+# Debugging techniques
+def debug_dataframe(df, name="DataFrame"):
+    """Print useful debugging information about a DataFrame."""
+    print(f"\n=== Debug info for {name} ===")
+    print(f"Shape: {df.shape}")
+    print(f"Columns: {list(df.columns)}")
+    print(f"Data types:\n{df.dtypes}")
+    print(f"Memory usage: {df.memory_usage(deep=True).sum()} bytes")
+    print(f"Missing values:\n{df.isnull().sum()}")
+    print(f"Duplicated rows: {df.duplicated().sum()}")
+    print(f"First few rows:\n{df.head(3)}")
+
+# Test debugging function
+if iris_data is not None:
+    debug_dataframe(iris_data, "Iris Dataset")</pre>
+            </div>
+
+            <div class="warning">
+                <h4>⚠️ Common Programming Mistakes in ML</h4>
+                <ul>
+                    <li><strong>Data Leakage:</strong> Using future information to predict the past</li>
+                    <li><strong>Forgetting to set random seeds:</strong> Makes results irreproducible</li>
+                    <li><strong>Not validating inputs:</strong> Leads to cryptic errors later</li>
+                    <li><strong>Ignoring missing values:</strong> Can break your entire pipeline</li>
+                </ul>
+            </div>
+
+            <div class="try-this">
+                <h4>🔬 Final Challenge: Build a Data Processing Pipeline</h4>
+                <p>Create a function that loads data, handles missing values, normalizes numeric columns, and splits the data for training. Test it with the iris dataset!</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2><span class="icon">🎯</span>Your Next Steps</h2>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>🔍 Practice Project</h3>
+                    <p>Start your Exploratory Data Analysis Portfolio using the techniques you've learned. Load a real dataset and practice every concept covered here.</p>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>📚 Additional Learning</h3>
+                    <p>Explore scikit-learn for machine learning algorithms, and dive deeper into advanced pandas operations and feature engineering.</p>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>🚀 Advanced Topics</h3>
+                    <p>Once comfortable, explore neural networks with TensorFlow/PyTorch, advanced visualization with Plotly, and cloud platforms.</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>💡 Remember</h3>
+                <p>The best way to learn is by doing! Take each code example, run it in Google Colab, and experiment with modifications. Try different datasets, change parameters, and see what happens. Happy coding! 🎉</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-pill').forEach(pill => {
+            pill.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Progress bar animation
+        let progress = 0;
+        const progressBar = document.getElementById('progressBar');
+        
+        function updateProgress() {
+            progress = Math.min(progress + 0.5, 100);
+            progressBar.style.width = progress + '%';
+            
+            if (progress < 100) {
+                setTimeout(updateProgress, 50);
+            }
+        }
+        
+        // Start progress animation after page load
+        setTimeout(updateProgress, 1000);
+
+        // Add hover effects to sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Code block copy functionality
+        document.querySelectorAll('.code-block').forEach(block => {
+            const copyButton = document.createElement('button');
+            copyButton.innerHTML = '📋 Copy';
+            copyButton.style.cssText = `
+                position: absolute;
+                top: 10px;
+                right: 10px;
+                background: rgba(255, 255, 255, 0.2);
+                border: none;
+                padding: 5px 10px;
+                border-radius: 5px;
+                color: white;
+                cursor: pointer;
+                font-size: 12px;
+            `;
+            
+            block.style.position = 'relative';
+            block.appendChild(copyButton);
+            
+            copyButton.addEventListener('click', function() {
+                const code = block.querySelector('pre').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    this.innerHTML = '✅ Copied!';
+                    setTimeout(() => {
+                        this.innerHTML = '📋 Copy';
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
